@@ -900,16 +900,8 @@ select.control,
   filter: drop-shadow(0 2px 0 var(--accent-side)) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.8));
 }
 
-/* Installed app window: only the device fills the window, no page around it, no scrollbar */
+/* Installed app window: the same thick rounded device, with only a thin margin around it, no scrollbar */
 @media (display-mode: standalone), (display-mode: window-controls-overlay) {
-  html, body { overflow: hidden; background: var(--body-2); }
-  body { min-height: 100vh; }
-  .stage { padding: 0; }
-  .app {
-    margin: 0;
-    border-radius: 0;
-    border: 0;
-    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.24);
-  }
-  .app::before { display: none; }
+  html, body { overflow: hidden; }
+  .stage { padding: 12px 14px 50px; }
 }
