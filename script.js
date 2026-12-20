@@ -658,3 +658,8 @@ window.addEventListener("appinstalled", () => countEvent("install"));
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js");
 }
+
+// Installed app window: open it narrow and tall, like the Windows calculator (first launch only).
+if (window.matchMedia("(display-mode: standalone)").matches && !localStorage.getItem("windowSized")) {
+  try { window.resizeTo(560, 900); localStorage.setItem("windowSized", "1"); } catch (e) { /* ignore */ }
+}
