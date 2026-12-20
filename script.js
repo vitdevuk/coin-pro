@@ -640,17 +640,13 @@ setInterval(refreshRates, REFRESH_INTERVAL_MS);
 refreshRates();
 
 // ---------- Counter ----------
-// Tells the site's own counter that the app was opened or installed (see netlify/functions/count.mjs).
-// Only the word "open" or "install" is sent. Nothing is saved on the device.
-// It does nothing when index.html is opened as a local file.
-function countEvent(name) {
-  if (location.protocol !== "file:") {
-    fetch("/api/count?event=" + name, { method: "POST", keepalive: true }).catch(() => {});
+// GoatCounter (coin-pro.goatcounter.com) counts page views by itself (script in index.html).
+// Here only the install event is sent. No personal data, nothing saved on the device.
+window.addEventListener("appinstalled", () => {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: "event-install", title: "App installed", event: true });
   }
-}
-
-countEvent("open");
-window.addEventListener("appinstalled", () => countEvent("install"));
+});
 
 // ---------- Installable app ----------
 // On a website this lets the app be installed and opened with no internet (see sw.js).
