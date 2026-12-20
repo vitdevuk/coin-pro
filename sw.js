@@ -4,7 +4,7 @@
    so the installed app opens even with no internet.
    It only runs when the app is served from a website, not from a local file. */
 
-const CACHE_NAME = "currency-app-v6";
+const CACHE_NAME = "currency-app-v7";
 const APP_FILES = [
   "./",
   "index.html",
@@ -20,6 +20,7 @@ const APP_FILES = [
 
 // On install: save every app file.
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
 });
 
@@ -33,7 +34,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: "no-cache" })
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
@@ -43,4 +44,8 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(() => caches.match(request))
   );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
