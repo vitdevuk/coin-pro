@@ -903,7 +903,7 @@ select.control,
 /* Installed app window: the same thick rounded device, with only a thin margin around it, no scrollbar */
 @media (display-mode: standalone), (display-mode: window-controls-overlay) {
   html, body { overflow: hidden; }
-  .stage { padding: 4px 4px 46px; }
+  .stage { padding: 4px 4px 20px; }
   .app { padding-top: 0.9rem; }
   .app::before { display: none; } /* the speaker slot only takes room here */
 }
