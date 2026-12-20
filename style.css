@@ -1,0 +1,914 @@
+/* ---------- Colours ----------
+   Every colour of the device is a variable, so one block of variables = one colour theme.
+   script.js puts the chosen theme name into <html data-theme="...">. */
+:root {
+  color-scheme: dark;
+  --text: #f3f6f9;
+  --muted: #c2ccd6;
+  --screen-height: 5.8rem; /* the three main screens (date, result, calculator) are equally tall */
+
+  /* Letters: clear, slightly technical fonts that are already on the device (nothing is downloaded).
+     Bahnschrift is on Windows, Avenir Next on Apple devices; the rest are fall-backs. */
+  --font: "Bahnschrift", "Avenir Next", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+
+  /* Theme "blue": ink blue body, amber accent */
+  --bg: #0f1722;          /* the table under the device */
+  --bg-glow: #1c2c40;
+  --body-1: #2e4a70;      /* the body, from its lit corner to its dark corner */
+  --body-2: #1b2c45;
+  --body-3: #131f31;
+  --body-edge: #5a7596;
+  --side-1: #1a2a42;      /* the four bands of the body's side */
+  --side-2: #132033;
+  --side-3: #0c1524;
+  --side-4: #05090f;
+  --key-1: #47658a;       /* number keys */
+  --key-2: #2b405e;
+  --dark-key-1: #33485f;  /* operator keys */
+  --dark-key-2: #1f2e42;
+  --key-side: #0a111b;
+  --accent: #f5b83d;      /* the one accent colour */
+  --accent-light: #ffe08a;
+  --accent-deep: #f0a21a;
+  --accent-side: #8a5a08;
+  --accent-ink: #1a1203;  /* text on top of the accent colour */
+  --glow: rgba(245, 184, 61, 0.45);
+  --screen-1: #0a3340;    /* the glass of the screens and fields: deep sea teal */
+  --screen-2: #14515a;
+}
+
+/* Theme "graphite": dark grey body, cyan accent */
+:root[data-theme="graphite"] {
+  --bg: #111315;
+  --bg-glow: #262a30;
+  --body-1: #4c525b;
+  --body-2: #2c3036;
+  --body-3: #1d2024;
+  --body-edge: #7c848e;
+  --side-1: #25282d;
+  --side-2: #1b1d21;
+  --side-3: #121416;
+  --side-4: #070809;
+  --key-1: #5f6670;
+  --key-2: #3a3f47;
+  --dark-key-1: #42474f;
+  --dark-key-2: #282c32;
+  --key-side: #0c0d0f;
+  --accent: #4fd1e8;
+  --accent-light: #a8edf8;
+  --accent-deep: #22b8d4;
+  --accent-side: #0d6f82;
+  --accent-ink: #021a1f;
+  --glow: rgba(79, 209, 232, 0.45);
+  --screen-1: #1b1645;    /* deep violet */
+  --screen-2: #30266b;
+}
+
+/* Theme "green": forest green body, lime accent */
+:root[data-theme="green"] {
+  --bg: #0d1712;
+  --bg-glow: #1c3527;
+  --body-1: #2f6048;
+  --body-2: #1c3a2c;
+  --body-3: #12261d;
+  --body-edge: #5c8a72;
+  --side-1: #1a3528;
+  --side-2: #13281e;
+  --side-3: #0c1a14;
+  --side-4: #050b08;
+  --key-1: #477a60;
+  --key-2: #2b4d3c;
+  --dark-key-1: #33584a;
+  --dark-key-2: #1f372d;
+  --key-side: #08130e;
+  --accent: #d7e84a;
+  --accent-light: #eef7a0;
+  --accent-deep: #bcd02a;
+  --accent-side: #6f7c0f;
+  --accent-ink: #1a1d02;
+  --glow: rgba(215, 232, 74, 0.45);
+  --screen-1: #0d1c42;    /* midnight blue */
+  --screen-2: #182f66;
+}
+
+/* Theme "wine": wine red body, peach accent */
+:root[data-theme="wine"] {
+  --bg: #170d12;
+  --bg-glow: #3a1c28;
+  --body-1: #6a2f45;
+  --body-2: #40192a;
+  --body-3: #2a101b;
+  --body-edge: #94607a;
+  --side-1: #3a1826;
+  --side-2: #2c111c;
+  --side-3: #1d0b12;
+  --side-4: #0c0407;
+  --key-1: #84485f;
+  --key-2: #55283a;
+  --dark-key-1: #5f3345;
+  --dark-key-2: #3a1c28;
+  --key-side: #12060b;
+  --accent: #ffb38a;
+  --accent-light: #ffd9c2;
+  --accent-deep: #f08f5c;
+  --accent-side: #9a4a22;
+  --accent-ink: #230d02;
+  --glow: rgba(255, 179, 138, 0.45);
+  --screen-1: #1a1442;    /* deep indigo */
+  --screen-2: #2c2163;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 125% of the browser default = 20px, and it still follows the user's own font size setting */
+html {
+  font-size: 125%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  align-items: center; /* the device sits in the middle of the window */
+  font-family: var(--font);
+  line-height: 1.5;
+  color: var(--text);
+  background: radial-gradient(900px 500px at 50% -120px, var(--bg-glow), var(--bg)) no-repeat var(--bg);
+}
+
+/* Each writing system gets a font made for it */
+:root:lang(zh) {
+  --font: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+}
+
+:root:lang(ja) {
+  --font: "Yu Gothic UI", "Meiryo", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+}
+
+:root:lang(ar),
+:root:lang(fa) {
+  --font: "Segoe UI", "Geeza Pro", "Noto Naskh Arabic", Tahoma, system-ui, sans-serif;
+}
+
+:root:lang(he) {
+  --font: "Segoe UI", "Arial Hebrew", "Noto Sans Hebrew", Arial, system-ui, sans-serif;
+}
+
+/* ---------- The stage: stands still around the device and notices the mouse ----------
+   Its padding leaves room for the floating and for the thick side of the device. */
+.stage {
+  width: 100%; /* script.js scales the stage so that the device fills the window */
+  margin: 0 auto;
+  padding: 1.6rem 30px 5rem;
+}
+
+/* ---------- The device: the whole app is one thick handheld gadget ---------- */
+.app {
+  position: relative;
+  margin: 0 auto;
+  padding: 2.2rem 1.3rem 1.2rem;
+  background: linear-gradient(160deg, var(--body-1) 0%, var(--body-2) 45%, var(--body-3) 100%);
+  border: 1px solid var(--body-edge);
+  border-radius: 46px;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.24),  /* light on the top edge */
+    inset 0 -8px 12px rgba(0, 0, 0, 0.35),    /* shade on the lower edge */
+    0 10px 0 var(--side-2),                   /* the side of the device, 40px in four bands, */
+    0 20px 0 var(--side-3),                   /* darker towards the bottom:                  */
+    0 30px 0 var(--side-3),                   /* this makes the body look thick              */
+    0 40px 0 var(--side-4),
+    /* shadow on the table: it moves away and spreads as the device rises */
+    0 calc(75px + var(--lift) * 34px) calc(70px + var(--lift) * 26px) rgba(0, 0, 0, 0.75);
+
+  /* Floating: the device rises by --lift and travels round a small circle by --drift.
+     --angle is where on the circle it is now. */
+  transform: translate(
+    calc(var(--drift) * 7px * cos(var(--angle))),
+    calc(var(--lift) * -14px + var(--drift) * 7px * sin(var(--angle)))
+  );
+  transition: --lift 0.9s ease, --drift 0.9s ease;
+  animation: go-round 7s linear infinite;
+}
+
+/* These three numbers are declared so the browser can change them smoothly */
+@property --lift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --drift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes go-round {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Mouse only, not touch screens */
+@media (hover: hover) {
+  /* Mouse over the stage: the device floats up slowly and drifts in a circle */
+  .stage:hover .app {
+    --lift: 1;
+    --drift: 1;
+  }
+
+  /* Mouse over a button or a field: the device freezes where it is,
+     so only the button moves and it is easy to hit */
+  .stage:has(button:hover, input:hover, select:hover) .app {
+    animation-play-state: paused;
+  }
+}
+
+/* Speaker slot at the top */
+.app::before {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  left: 50%;
+  width: 84px;
+  height: 9px;
+  margin-left: -42px;
+  background: #05090f;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 3px #000000, 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Accent-coloured button on the right side of the device */
+.app::after {
+  content: "";
+  position: absolute;
+  top: 7.5rem;
+  right: -8px;
+  width: 8px;
+  height: 84px;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent-side));
+  border-radius: 0 6px 6px 0;
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* The name, pressed into the body */
+.app-title {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0.9rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--muted);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* The logo beside the name: the app's own icon */
+.app-logo {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+/* ---------- Language and colour switches ---------- */
+.settings {
+  display: flex;
+  flex-wrap: wrap; /* on a narrow phone the colours move under the language list */
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.language-select {
+  width: 11rem;
+  min-height: 3rem;
+  padding-inline-start: 0.8rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.themes {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+/* A round sample of each theme: half body colour, half accent colour */
+.swatch {
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 rgba(0, 0, 0, 0.6), 0 7px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* The circles of the colours that are not in use are a little dim */
+.swatch[aria-pressed="false"] {
+  filter: saturate(0.6) brightness(0.68);
+}
+
+/* The colour in use shines like a small lamp */
+.swatch[aria-pressed="true"] {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--accent), 0 0 16px 5px var(--glow);
+  filter: saturate(1.4) brightness(1.15); /* richer, brighter colours */
+}
+
+.swatch-blue {
+  background: linear-gradient(135deg, #2e4a70 50%, #f5b83d 50%);
+}
+
+.swatch-graphite {
+  background: linear-gradient(135deg, #4c525b 50%, #4fd1e8 50%);
+}
+
+.swatch-green {
+  background: linear-gradient(135deg, #2f6048 50%, #d7e84a 50%);
+}
+
+.swatch-wine {
+  background: linear-gradient(135deg, #6a2f45 50%, #ffb38a 50%);
+}
+
+/* ---------- Sunken parts: fields and screens look pressed into the body ---------- */
+.today-bar,
+.control,
+.country-select,
+.language-select,
+.result,
+.calc-screen {
+  /* Coloured glass: a soft streak of light over the screen colour of the theme */
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(160deg, var(--screen-1), var(--screen-2));
+  border: 0;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 5px 12px rgba(0, 0, 0, 0.9),   /* shadow from the upper edge */
+    inset 0 0 0 2px #04070b,                /* dark rim */
+    0 2px 0 rgba(255, 255, 255, 0.14);      /* light caught by the lower edge */
+}
+
+/* ---------- Date and country bar ---------- */
+/* The first of the three main screens: the date, and under it the country */
+.today-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--screen-height);
+  margin-bottom: 1.4rem;
+  padding: 0.5rem 0.9rem;
+}
+
+.today {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Some languages write the weekday with a small letter: start the line with a capital */
+.today::first-letter {
+  text-transform: uppercase;
+}
+
+.country-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.3rem;
+  padding-inline-start: 0.7rem;
+  font: inherit;
+  color: var(--text);
+}
+
+/* ---------- Converter ---------- */
+.panel {
+  margin-bottom: 1.4rem;
+}
+
+/* A groove between the converter and the calculator */
+.panel + .panel {
+  padding-top: 1.3rem;
+  border-top: 2px solid rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.1);
+}
+
+.panel-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.field {
+  display: block;
+  min-width: 0; /* lets a long currency name shrink instead of overflowing */
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.control {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.8rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+/* The amount is the main number the user types: bigger and thicker digits */
+#amount {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* From, the swap button and To sit one under another, so long currency names fit */
+.currency-row {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* The converter's screen */
+.result {
+  display: flex;
+  align-items: center;
+  min-height: var(--screen-height);
+  margin: 1.4rem 0 0.6rem;
+  padding: 0.8rem 1rem;
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--accent);
+  text-shadow: 0 0 18px var(--glow); /* the digits glow like a real display */
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* The min-heights keep the page from jumping when the rates arrive */
+.rate-line {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate-date,
+.source {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Clear of the thick buttons above it */
+.source {
+  margin-top: 1.3rem;
+}
+
+.rate-date {
+  min-height: 3em;
+  white-space: pre-line; /* shows the two dates on two lines */
+}
+
+.status-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.status {
+  margin: 0;
+  padding-top: 0.9rem; /* sits a little lower than the middle of the buttons beside it */
+  font-size: 0.9rem;
+}
+
+/* Offline and error messages */
+.status.is-warning {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* ---------- Raised 3D controls: every button and calculator key ----------
+   --depth is how far the control stands out of the body.
+   Pointing at it lifts it, pressing pushes it down. */
+.key,
+.button,
+.swap-button {
+  --depth: 7px;
+  --side: var(--key-side);
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--key-1), var(--key-2));
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  touch-action: manipulation; /* no double-tap zoom on a phone */
+  transform: translateY(calc(7px - var(--depth)));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.26),            /* light on the top edge */
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22),                 /* shade on the lower edge */
+    0 var(--depth) 0 var(--side),                       /* the side of the control */
+    0 calc(var(--depth) + 6px) 14px rgba(0, 0, 0, 0.5); /* the shadow it casts */
+  transition: transform 0.5s ease, box-shadow 0.5s ease, filter 0.5s ease; /* slow and soft */
+}
+
+/* The colour circles also rise softly */
+.swatch {
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+@media (hover: hover) {
+  .swatch:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.1);
+  }
+}
+
+/* Lists and the amount field are windows, not buttons: the window stays in place,
+   and what is inside it (the text and the little arrow) rises softly. */
+.control,
+.country-select,
+.language-select {
+  --inside: 0.5rem; /* the room above and below the text */
+  padding-top: var(--inside);
+  padding-bottom: var(--inside);
+  transition: padding 0.5s ease, background-position 0.5s ease, filter 0.5s ease;
+}
+
+.country-select {
+  --inside: 0.25rem;
+}
+
+/* Our own arrow for the lists, drawn as a small picture, so that it can move */
+select.control,
+.country-select,
+.language-select {
+  appearance: none;
+  padding-inline-end: 2.4rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23f3f6f9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      right 0.8rem center / 1rem no-repeat,
+    linear-gradient(115deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(160deg, var(--screen-1), var(--screen-2));
+}
+
+/* Right-to-left languages: the arrow sits on the left */
+[dir="rtl"] select.control,
+[dir="rtl"] .country-select,
+[dir="rtl"] .language-select {
+  background-position: left 0.8rem center, 0 0, 0 0;
+}
+
+@media (hover: hover) {
+  .control:hover,
+  .country-select:hover,
+  .language-select:hover {
+    padding-top: calc(var(--inside) - 4px);
+    padding-bottom: calc(var(--inside) + 4px);
+    filter: brightness(1.18);
+  }
+
+  select.control:hover,
+  .country-select:hover,
+  .language-select:hover {
+    background-position: right 0.8rem calc(50% - 4px), 0 0, 0 0;
+  }
+
+  [dir="rtl"] select.control:hover,
+  [dir="rtl"] .country-select:hover,
+  [dir="rtl"] .language-select:hover {
+    background-position: left 0.8rem calc(50% - 4px), 0 0, 0 0;
+  }
+}
+
+@media (hover: hover) {
+  .key:hover,
+  .button:hover,
+  .swap-button:hover {
+    --depth: 12px;
+    filter: brightness(1.14);
+  }
+}
+
+.key:active,
+.button:active,
+.swap-button:active {
+  --depth: 2px;
+  filter: brightness(0.95);
+  transition-duration: 0.1s; /* a press answers at once */
+}
+
+.button {
+  flex-shrink: 0;
+  min-height: 3rem;
+  padding: 0.5rem 1.2rem;
+  color: var(--accent);
+}
+
+.button:disabled {
+  --depth: 3px;
+  filter: none;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.button-wide {
+  width: 100%;
+  margin: 1rem 0 1.4rem;
+}
+
+.swap-button {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---------- Calculator ---------- */
+.calc-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--screen-height);
+  padding: 0.5rem 1rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-expression {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.calc-display {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+  text-shadow: 0 0 18px var(--glow);
+  overflow-wrap: anywhere;
+}
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem 0.7rem; /* the rows need room for the thickness of the keys */
+  padding-bottom: 0.6rem;
+}
+
+.key {
+  min-height: 3.4rem;
+  font-size: 1.4rem;
+}
+
+.key-accent {
+  font-size: 1.7rem;
+  color: var(--accent);
+  background: linear-gradient(180deg, var(--dark-key-1), var(--dark-key-2));
+}
+
+.key-equals {
+  --side: var(--accent-side);
+  grid-row: span 2;
+  font-size: 2rem;
+  color: var(--accent-ink);
+  background: linear-gradient(180deg, var(--accent-light), var(--accent-deep));
+}
+
+.key-zero {
+  grid-column: span 2;
+}
+
+/* ---------- 3D lettering ----------
+   Labels on the body: a light edge above and a dark edge below.
+   Letters and digits on the screens and keys are thick: the stacked layers
+   under each letter are its side, and the soft dark layer is its shadow. */
+.app-title,
+.field-label,
+.panel-title,
+.rate-line,
+.rate-date,
+.status,
+.source {
+  text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.22), 0 2px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* White letters: on the date bar, in the fields and lists, on the number keys */
+.today,
+.control,
+.country-select,
+.language-select,
+.calc-expression,
+.key {
+  text-shadow: 0 1px 0 #a9b6c4, 0 2px 0 #66758a, 0 3px 0 #3a4658, 0 5px 5px rgba(0, 0, 0, 0.9);
+}
+
+/* Accent-coloured letters: on the buttons and operator keys */
+.key-accent,
+.button,
+.swap-button {
+  text-shadow: 0 1px 0 var(--accent-deep), 0 2px 0 var(--accent-side), 0 3px 0 var(--accent-side),
+    0 5px 5px rgba(0, 0, 0, 0.9);
+}
+
+/* The big digits on the two screens: thick, and glowing */
+.result,
+.calc-display {
+  text-shadow: 0 1px 0 var(--accent-deep), 0 2px 0 var(--accent-side), 0 3px 0 var(--accent-side),
+    0 4px 0 var(--accent-side), 0 7px 7px rgba(0, 0, 0, 0.9), 0 0 20px var(--glow);
+}
+
+.key-equals {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Keyboard focus ---------- */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- The line with the central bank's own rate ---------- */
+.bank-line {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The status text takes the free room; the swap and Refresh buttons sit to its right */
+.status {
+  flex: 1;
+}
+
+/* ---------- The three layouts ----------
+   script.js looks at the shape of the window and writes the layout into data-layout (see fitToWindow). */
+
+/* The two buttons that switch halves: only in the "single" layout */
+.modes {
+  display: none;
+  justify-content: flex-end; /* the two buttons sit on the right */
+  gap: 0.7rem;
+  margin-bottom: 2rem;       /* room for their thickness and shadow above the next label */
+}
+
+.app[data-layout="single"] .modes {
+  display: flex;
+}
+
+.app[data-layout="single"][data-mode="converter"] .panel-calculator,
+.app[data-layout="single"][data-mode="calculator"] .panel-converter {
+  display: none;
+}
+
+/* "wide": three columns. On top, three screens of the same size side by side:
+   the date and country, the result, the calculator. Under each screen are its controls. */
+.app[data-layout="wide"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto 1fr; /* spare height goes to the last row */
+  grid-template-areas:
+    "title    title   title"
+    "today    result  screen"
+    "settings details keys"
+    "fields   details keys";
+  column-gap: 1.6rem;
+  align-items: start;
+}
+
+/* The boxes of the two halves disappear, so their parts can take their places in the grid */
+.app[data-layout="wide"] .panel-converter,
+.app[data-layout="wide"] .converter-readout,
+.app[data-layout="wide"] .panel-calculator {
+  display: contents;
+}
+
+.app[data-layout="wide"] .app-title {
+  grid-area: title;
+}
+
+.app[data-layout="wide"] .today-bar {
+  grid-area: today;
+}
+
+.app[data-layout="wide"] .result {
+  grid-area: result;
+  margin: 0 0 1.4rem;
+}
+
+.app[data-layout="wide"] .calc-screen {
+  grid-area: screen;
+  margin-bottom: 1.4rem;
+}
+
+.app[data-layout="wide"] .settings {
+  grid-area: settings;
+}
+
+.app[data-layout="wide"] .converter-fields {
+  grid-area: fields;
+}
+
+.app[data-layout="wide"] .readout-details {
+  grid-area: details;
+}
+
+.app[data-layout="wide"] .calc-body {
+  grid-area: keys;
+}
+
+/* The language list takes the room left beside the colour circles */
+.app[data-layout="wide"] .language-select {
+  flex: 1;
+  width: auto;
+  min-width: 8rem;
+}
+
+/* Slightly lower keys keep the device short, so the whole device can be shown larger */
+.app[data-layout="wide"] .key {
+  min-height: 2.9rem;
+}
+
+.app[data-layout="wide"] .calc-keys {
+  row-gap: 0.85rem;
+}
+
+.app[data-layout="wide"] .button-wide {
+  margin: 0 0 1.1rem;
+}
+
+/* The word "Calculator" is not shown here (the keys speak for themselves),
+   but screen readers still read it */
+.app[data-layout="wide"] .panel-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* No groove between the halves when they are side by side or shown one at a time */
+.app[data-layout="wide"] .panel + .panel,
+.app[data-layout="single"] .panel + .panel {
+  padding-top: 0;
+  border-top: 0;
+  box-shadow: none;
+}
+
+/* The half that is shown now: its button stays pressed in and takes the accent colour */
+.modes .button[aria-pressed="true"] {
+  --depth: 2px;
+  --side: var(--accent-side);
+  color: var(--accent-ink);
+  background: linear-gradient(180deg, var(--accent-light), var(--accent-deep));
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 560px) {
+  .stage {
+    padding: 0.8rem 10px 5.5rem;
+  }
+
+  .app {
+    padding: 2.1rem 0.9rem 1rem;
+    border-radius: 34px;
+  }
+
+  .language-select {
+    width: 8.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

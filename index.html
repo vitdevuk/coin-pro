@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MONETKA&amp;PRO</title>
+  <meta name="theme-color" content="#0f1722">
+  <!-- App icon, and the description that lets phones and computers install the app -->
+  <link rel="icon" href="icons/app-icon.ico">
+  <link rel="apple-touch-icon" href="icons/app-icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Texts marked with data-i18n are filled in by script.js in the chosen language.
+       data-i18n-label does the same for labels read aloud by screen readers. -->
+  <!-- The stage stands still and notices the mouse; the device inside it floats -->
+  <div class="stage">
+    <main class="app" data-mode="converter">
+      <h1 class="app-title">
+        <img class="app-logo" src="icons/app-icon-192.png" alt="" width="44" height="44">
+        MONETKA&amp;PRO
+      </h1>
+
+      <!-- Language and colour -->
+      <div class="settings">
+        <select id="language" class="language-select" data-i18n-label="language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pl">Polski</option>
+          <option value="cs">Čeština</option>
+          <option value="nl">Nederlands</option>
+          <option value="da">Dansk</option>
+          <option value="nb">Norsk</option>
+          <option value="is">Íslenska</option>
+          <option value="ru">Русский</option>
+          <option value="uk">Українська</option>
+          <option value="zh">中文</option>
+          <option value="ja">日本語</option>
+          <option value="ar">العربية</option>
+          <option value="fa">فارسی</option>
+          <option value="he">עברית</option>
+        </select>
+        <div id="themes" class="themes" role="group" data-i18n-label="colour" aria-label="Colour">
+          <button type="button" class="swatch swatch-blue" data-theme="blue" data-i18n-label="themeBlue" aria-label="Blue"></button>
+          <button type="button" class="swatch swatch-graphite" data-theme="graphite" data-i18n-label="themeGraphite" aria-label="Graphite"></button>
+          <button type="button" class="swatch swatch-green" data-theme="green" data-i18n-label="themeGreen" aria-label="Green"></button>
+          <button type="button" class="swatch swatch-wine" data-theme="wine" data-i18n-label="themeWine" aria-label="Wine red"></button>
+        </div>
+      </div>
+
+      <!-- Today's date and the visitor's country -->
+      <div class="today-bar">
+        <p id="today" class="today"></p>
+        <select id="country" class="country-select" data-i18n-label="country" aria-label="Your country"></select>
+      </div>
+
+      <!-- Shown on narrow screens only: switches between the two halves of the device -->
+      <div id="modes" class="modes">
+        <button type="button" class="button" data-mode="converter" data-i18n="converter">Currency converter</button>
+        <button type="button" class="button" data-mode="calculator" data-i18n="calculator">Calculator</button>
+      </div>
+
+      <!-- Converter -->
+      <section class="panel panel-converter">
+        <!-- What the user sets -->
+        <div class="converter-fields">
+          <label class="field">
+            <span class="field-label" data-i18n="amount">Amount</span>
+            <input id="amount" class="control" type="number" inputmode="decimal" step="any" value="1" autocomplete="off">
+          </label>
+
+          <div class="currency-row">
+            <label class="field">
+              <span class="field-label" data-i18n="from">From</span>
+              <select id="from-currency" class="control"></select>
+            </label>
+            <label class="field">
+              <span class="field-label" data-i18n="to">To</span>
+              <select id="to-currency" class="control"></select>
+            </label>
+          </div>
+        </div>
+
+        <!-- What the device answers -->
+        <div class="converter-readout">
+          <!-- dir="ltr": numbers and currency codes always read left to right, also in Arabic or Hebrew -->
+          <p id="result" class="result" dir="ltr">&mdash;</p>
+          <!-- The details under the result -->
+          <div class="readout-details">
+            <p id="rate-line" class="rate-line" dir="ltr"></p>
+            <!-- The rate published by the central bank of the chosen country, when the service has it -->
+            <p id="bank-line" class="bank-line" dir="ltr"></p>
+            <p id="rate-date" class="rate-date"></p>
+
+            <div class="status-row">
+              <p id="status" class="status" role="status">Loading rates...</p>
+              <button id="swap-button" class="swap-button" type="button" data-i18n-label="swap" aria-label="Swap currencies">&#8645;</button>
+              <button id="refresh-button" class="button" type="button" data-i18n="refresh">Refresh</button>
+            </div>
+            <p class="source" data-i18n="source">Exchange rates: Frankfurter (frankfurter.dev)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calculator -->
+      <section class="panel panel-calculator" aria-labelledby="calculator-title">
+        <h2 id="calculator-title" class="panel-title" data-i18n="calculator">Calculator</h2>
+
+        <div class="calc-screen" dir="ltr">
+          <div id="calc-expression" class="calc-expression"></div>
+          <div id="calc-display" class="calc-display" aria-live="polite">0</div>
+        </div>
+
+        <!-- The buttons under the calculator screen -->
+        <div class="calc-body">
+          <button id="use-result-button" class="button button-wide" type="button" data-i18n="useResult" disabled>Use converter result</button>
+
+          <div id="calc-keys" class="calc-keys">
+            <button type="button" class="key key-accent" data-key="clear" data-i18n-label="clear" aria-label="Clear">C</button>
+            <button type="button" class="key key-accent" data-key="backspace" data-i18n-label="backspace" aria-label="Backspace">&#9003;</button>
+            <button type="button" class="key key-accent" data-key="/" data-i18n-label="divide" aria-label="Divide">&divide;</button>
+            <button type="button" class="key key-accent" data-key="*" data-i18n-label="multiply" aria-label="Multiply">&times;</button>
+
+            <button type="button" class="key" data-key="7">7</button>
+            <button type="button" class="key" data-key="8">8</button>
+            <button type="button" class="key" data-key="9">9</button>
+            <button type="button" class="key key-accent" data-key="-" data-i18n-label="minus" aria-label="Minus">&minus;</button>
+
+            <button type="button" class="key" data-key="4">4</button>
+            <button type="button" class="key" data-key="5">5</button>
+            <button type="button" class="key" data-key="6">6</button>
+            <button type="button" class="key key-accent" data-key="+" data-i18n-label="plus" aria-label="Plus">+</button>
+
+            <button type="button" class="key" data-key="1">1</button>
+            <button type="button" class="key" data-key="2">2</button>
+            <button type="button" class="key" data-key="3">3</button>
+            <button type="button" class="key key-equals" data-key="=" data-i18n-label="equals" aria-label="Equals">=</button>
+
+            <button type="button" class="key key-zero" data-key="0">0</button>
+            <button type="button" class="key" data-key="." data-i18n-label="decimal" aria-label="Decimal point">.</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="languages.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

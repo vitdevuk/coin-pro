@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: a thick pocket device with a screen and raised keys.
+       Source drawing. The .ico and .png files next to it are rendered from this file. -->
+  <defs>
+    <linearGradient id="bodyTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a6c9a"/>
+      <stop offset="1" stop-color="#1d2d44"/>
+    </linearGradient>
+    <linearGradient id="bodySide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172232"/>
+      <stop offset="1" stop-color="#090e16"/>
+    </linearGradient>
+    <linearGradient id="keyTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6c8fbd"/>
+      <stop offset="1" stop-color="#3a5479"/>
+    </linearGradient>
+    <linearGradient id="amberTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe394"/>
+      <stop offset="1" stop-color="#f0a21a"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04080d"/>
+      <stop offset="1" stop-color="#122031"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="face">
+      <rect x="48" y="24" width="416" height="416" rx="92"/>
+    </clipPath>
+    <filter id="soft" x="-30%" y="-100%" width="160%" height="300%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="glow" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Shadow on the ground -->
+  <ellipse cx="256" cy="482" rx="176" ry="18" fill="#000000" opacity="0.5" filter="url(#soft)"/>
+
+  <!-- Device: the dark side gives it thickness, the top face sits above it -->
+  <rect x="48" y="66" width="416" height="416" rx="92" fill="url(#bodySide)"/>
+  <rect x="48" y="24" width="416" height="416" rx="92" fill="url(#bodyTop)"/>
+  <ellipse cx="256" cy="6" rx="320" ry="170" fill="url(#gloss)" clip-path="url(#face)"/>
+  <rect x="50.5" y="26.5" width="411" height="411" rx="89.5" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="3"/>
+
+  <!-- Screen -->
+  <rect x="92" y="64" width="328" height="132" rx="30" fill="url(#screen)"/>
+  <rect x="92" y="64" width="328" height="132" rx="30" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="5"/>
+  <g filter="url(#glow)" fill="#f8bf45" stroke="#f8bf45">
+    <text x="150" y="166" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="104" stroke="none">£</text>
+    <text x="362" y="166" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="104" stroke="none">€</text>
+    <g fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M222 114 H288 M272 98 L290 114 L272 130"/>
+      <path d="M290 150 H224 M240 134 L222 150 L240 166"/>
+    </g>
+  </g>
+
+  <!-- Four raised keys -->
+  <g fill="#0b121c">
+    <rect x="92" y="238" width="94" height="74" rx="22"/>
+    <rect x="209" y="238" width="94" height="74" rx="22"/>
+    <rect x="92" y="330" width="94" height="74" rx="22"/>
+    <rect x="209" y="330" width="94" height="74" rx="22"/>
+  </g>
+  <g fill="url(#keyTop)">
+    <rect x="92" y="226" width="94" height="74" rx="22"/>
+    <rect x="209" y="226" width="94" height="74" rx="22"/>
+    <rect x="92" y="318" width="94" height="74" rx="22"/>
+    <rect x="209" y="318" width="94" height="74" rx="22"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2.5">
+    <rect x="94" y="228" width="90" height="70" rx="20"/>
+    <rect x="211" y="228" width="90" height="70" rx="20"/>
+    <rect x="94" y="320" width="90" height="70" rx="20"/>
+    <rect x="211" y="320" width="90" height="70" rx="20"/>
+  </g>
+
+  <!-- Tall amber "equals" key -->
+  <rect x="326" y="238" width="94" height="166" rx="22" fill="#8f5c08"/>
+  <rect x="326" y="226" width="94" height="166" rx="22" fill="url(#amberTop)"/>
+  <rect x="328" y="228" width="90" height="162" rx="20" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2.5"/>
+  <rect x="349" y="291" width="48" height="12" rx="6" fill="#3a2603"/>
+  <rect x="349" y="315" width="48" height="12" rx="6" fill="#3a2603"/>
+</svg>
