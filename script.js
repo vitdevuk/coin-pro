@@ -477,8 +477,8 @@ function fitToWindow() {
   stage.style.width = ""; // back to the full width of the window
   stage.style.zoom = scale;
   // Last check: if the page is still a little taller than the window, shrink step by step.
-  for (let round = 0; round < 10 && document.documentElement.scrollHeight > window.innerHeight; round++) {
-    scale *= 0.98;
+  for (let round = 0; round < 80 && document.documentElement.scrollHeight > window.innerHeight; round++) {
+    scale *= 0.995;
     stage.style.zoom = scale;
   }
 }
