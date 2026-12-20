@@ -903,5 +903,5 @@ select.control,
 /* Installed app window: the same thick rounded device, with only a thin margin around it, no scrollbar */
 @media (display-mode: standalone), (display-mode: window-controls-overlay) {
   html, body { overflow: hidden; }
-  .stage { padding: 12px 14px 50px; }
+  .stage { padding: 4px 4px 46px; }
 }
