@@ -4,7 +4,7 @@
    so the installed app opens even with no internet.
    It only runs when the app is served from a website, not from a local file. */
 
-const CACHE_NAME = "currency-app-v21";
+const CACHE_NAME = "currency-app-v22";
 const APP_FILES = [
   "./",
   "index.html",
