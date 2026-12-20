@@ -912,3 +912,12 @@ select.control,
     animation: none !important;
   }
 }
+
+/* Swap button icon: two arrows going round in a circle */
+.swap-icon {
+  width: 1.7rem;
+  height: 1.7rem;
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 2px 0 var(--accent-side)) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.8));
+}
